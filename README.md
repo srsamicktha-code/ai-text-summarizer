@@ -1,48 +1,36 @@
 # AI Text Summarizer
 
-An AI-powered text summarization application designed to help students, researchers, and general learners understand lengthy content quickly and efficiently.
+An AI-powered text summarization application that helps students and readers understand lengthy content quickly. It uses Google's Gemini AI to generate concise, meaningful summaries from pasted text and uploaded PDF documents.
 
-The application uses Google's Gemini AI model to generate meaningful summaries from plain text and PDF documents. Users can choose between three summary lengths based on their requirements.
+Users can choose between Short, Medium, and Detailed summaries according to their needs.
 
 ## Features
 
-- **Plain Text Input:** Paste or enter text directly into the application.
-- **PDF Upload:** Upload PDF documents and extract their text for summarization.
-- **Three Summary Modes:**
-  - Short – Provides the main idea and essential points.
-  - Medium – Includes main ideas and important supporting details.
-  - Detailed – Provides a comprehensive summary of the important information.
-- **AI-Powered Summarization:** Uses the Google Gemini API to generate summaries.
-- **Original Text Display:** Displays the original content separately from the generated summary.
-- **Word Count:** Displays the word count of both original text and generated summary.
-- **Copy Summary:** Copy the generated summary to the clipboard.
-- **Download Summary:** Download the generated summary.
-- **Long Text Processing:** Splits lengthy input into manageable chunks when required and combines the results.
-- **Error Handling:** Provides feedback for invalid input, API errors, and other processing issues.
+- **Text Input:** Paste or enter text directly into the application.
+- **PDF Upload:** Upload PDF documents to summarize their contents.
+- **Multiple Summary Modes:** Generate Short, Medium, or Detailed summaries.
+- **AI-Powered Summarization:** Uses Google's Gemini API to generate meaningful summaries.
+- **Original Text Display:** View the original content separately from the generated summary.
+- **Word Count:** Displays the word count of the original text and generated summary.
+- **Copy Summary:** Copy the generated summary easily.
+- **Download Summary:** Download the generated summary for future reference.
+- **Long Text Processing:** Splits lengthy content into smaller chunks and combines their summaries while preserving the original meaning.
+- **Input Validation:** Handles empty inputs and invalid file submissions.
 
-## Technologies Used
+## Screenshots
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
+### 1. Plain Text Summarization
 
-### Backend
-- Python
-- Flask
+![Plain Text Summary](ScreenShots/plain-text-summary.png)
 
-### AI Integration
-- Google Gemini API
-- Google Gen AI SDK
+### 2. Empty Input Validation
 
-### Libraries
-- PyMuPDF
-- python-dotenv
+![Empty Input Validation](ScreenShots/empty-input-validation%20%282%29.png)
 
 ## Project Structure
 
 ```text
-ai-text-summarizer/
+AI-Text-Summarizer/
 │
 ├── backend/
 │   ├── app.py
@@ -61,18 +49,35 @@ ai-text-summarizer/
 ├── tests/
 │   └── test_cases.md
 │
-├── .env
-├── .gitignore
+├── ScreenShots/
+│   ├── plain-text-summary.png
+│   └── empty-input-validation (2).png
+│
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend development and text processing |
+| Flask | Web application framework |
+| Google Gemini API | AI-powered text summarization |
+| HTML | Frontend structure |
+| CSS | Frontend styling |
+| JavaScript | Frontend functionality |
+| PyMuPDF | PDF text extraction |
+| python-dotenv | Environment variable management |
+| Git & GitHub | Version control and project hosting |
 
 ## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/srsamicktha-code/ai-text-summarizer.git
 ```
 
 ### 2. Navigate to the Project Folder
@@ -89,9 +94,9 @@ python -m venv .venv
 
 ### 4. Activate the Virtual Environment
 
-**Windows:**
+For Windows:
 
-```powershell
+```bash
 .venv\Scripts\activate
 ```
 
@@ -103,18 +108,16 @@ pip install -r requirements.txt
 
 ### 6. Configure the Gemini API Key
 
-Create a `.env` file in the project root directory.
-
-Add the following configuration:
+Create a `.env` file in the project's root directory and add:
 
 ```env
-GEMINI_API_KEY=your_actual_api_key
+GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Replace `your_actual_api_key` with your own Gemini API key.
+Replace `your_api_key_here` with your own Gemini API key.
 
-Never upload your `.env` file or expose your API key publicly.
+**Important:** Keep your API key private. Never upload your `.env` file to GitHub.
 
 ### 7. Run the Application
 
@@ -122,72 +125,47 @@ Never upload your `.env` file or expose your API key publicly.
 python backend/app.py
 ```
 
-Open the following address in your browser:
+Open your browser and visit:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## How to Use
+## How It Works
 
-1. Open the application in your browser.
-2. Enter text or upload a PDF document.
-3. Select the required summary length: Short, Medium, or Detailed.
-4. Click the Summarize button.
-5. View the original content and generated summary.
-6. Check the original and summary word counts.
-7. Copy or download the generated summary.
+1. The user enters text or uploads a PDF document.
+2. The application extracts and processes the input content.
+3. The user selects a preferred summary length: Short, Medium, or Detailed.
+4. The backend processes the content and sends the summarization request to the Gemini API.
+5. For lengthy inputs, the application processes the content in smaller chunks and combines the resulting summaries.
+6. The generated summary is displayed separately from the original content.
+7. The user can view word counts, copy the summary, or download it.
 
 ## Testing
 
-The application can be tested using different types of input, including:
+The project includes test cases covering different application scenarios, including:
 
-- Short text passages.
-- Long text passages.
-- Educational articles.
-- PDF documents.
-- Different summary lengths.
-- Copy and download functionality.
+- Plain text summarization.
+- PDF document upload.
+- Short, Medium, and Detailed summary generation.
+- Empty input validation.
+- Invalid file handling.
+- Word count functionality.
+- Long text processing.
 
-Detailed test cases and their results are documented in the `tests/test_cases.md` file.
+Refer to `tests/test_cases.md` for the test cases.
 
-## Security
-
-- API credentials are stored in the `.env` file.
-- Sensitive configuration files should not be committed to GitHub.
-- The application uses environment variables to access API credentials.
-
-## Future Enhancements
+## Future Improvements
 
 - Support for additional document formats.
-- Multiple language summarization.
-- Improved summarization performance.
-- Additional customization options.
-- Enhanced document processing.
+- Multilingual text summarization.
+- Improved summary customization.
+- Additional export formats.
 
-## Conclusion
+## Author
 
-AI Text Summarizer simplifies the process of understanding lengthy information by converting text and PDF documents into concise, meaningful summaries.
+**Samicktha S R**
 
-It aims to support students, researchers, and learners by making information easier to understand and review.
+B.Tech – Artificial Intelligence and Data Science
 
----
-
-**Project:** AI Text Summarizer  
-**Category:** Artificial Intelligence / Natural Language Processing  
-**Primary Language:** Python
-## Application Screenshots
-
-The following screenshots demonstrate the working functionality of the AI Text Summarizer application.
-
-### 1. Plain Text Summarization
-
-This screenshot shows the application accepting plain text input and successfully generating an AI-powered summary.
-
-![Plain Text Summarization](screenshots/plain-text-summary.png)
-
-### 2. Empty Input Validation
-
-This screenshot demonstrates the application's input validation. When the user attempts to generate a summary without entering any text, the application displays a message asking the user to provide input.
-
-![Empty Input Validation](screenshots/empty-input-validation.png)
+GitHub: [srsamicktha-code](https://github.com/srsamicktha-code)
